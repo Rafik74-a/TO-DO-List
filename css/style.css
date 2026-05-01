@@ -1,0 +1,422 @@
+:root {
+    --bg-start: #e6f0ff;
+    --bg-end: #f4e7ff;
+    --card: rgba(255, 255, 255, 0.88);
+    --text: #1f2440;
+    --muted: #6b728a;
+    --primary: #5b5de6;
+    --primary-hover: #484ace;
+    --accent: #20b5c8;
+    --success-bg: #e9fbf0;
+    --success-text: #126f47;
+    --danger: #f15f66;
+    --danger-hover: #d84a52;
+    --border: #dce5f7;
+    --section-bg: #f8fbff;
+    --section-completed-bg: #f1fff8;
+    --chip-bg: linear-gradient(90deg, #e3e9ff, #d7f8ff);
+    --shadow: 0 14px 34px rgba(46, 63, 109, 0.14);
+    --glass-border: rgba(255, 255, 255, 0.5);
+}
+
+body.dark {
+    --bg-start: #111426;
+    --bg-end: #231939;
+    --card: rgba(20, 24, 40, 0.82);
+    --text: #e7ecff;
+    --muted: #a8b3cf;
+    --primary: #8d7dff;
+    --primary-hover: #7a69eb;
+    --accent: #3dd7ec;
+    --success-bg: #123727;
+    --success-text: #9ff7c2;
+    --danger: #ff6f7b;
+    --danger-hover: #ff5666;
+    --border: #34415f;
+    --section-bg: rgba(28, 35, 56, 0.8);
+    --section-completed-bg: rgba(16, 45, 35, 0.74);
+    --chip-bg: linear-gradient(90deg, #28335a, #1f4d5f);
+    --shadow: 0 14px 34px rgba(1, 6, 20, 0.6);
+    --glass-border: rgba(255, 255, 255, 0.08);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--text);
+    background: linear-gradient(155deg, var(--bg-start) 0%, var(--bg-end) 100%);
+    min-height: 100vh;
+    transition: background 0.35s ease, color 0.35s ease;
+}
+
+.app-shell {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 1.25rem;
+}
+
+.todo-card {
+    width: min(100%, 860px);
+    background: var(--card);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 22px;
+    padding: 1.5rem;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--glass-border);
+    transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    border: none;
+    border-radius: 10px !important;
+}
+
+.card-header h1 {
+    margin: 0;
+    font-size: clamp(1.5rem, 3.5vw, 2rem);
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.card-header p {
+    margin: 0.45rem 0 1.2rem;
+    color: var(--muted);
+}
+
+.theme-btn {
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    color: #fff;
+    font-weight: 600;
+    padding: 0.55rem 0.8rem;
+    border-radius: 10px;
+    white-space: nowrap;
+}
+
+.add-task {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.6rem;
+    margin-bottom: 1rem;
+}
+
+.add-task input {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 0.85rem 0.9rem;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.add-task input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.14);
+}
+
+button {
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.2s ease, opacity 0.2s ease;
+}
+
+button:hover {
+    transform: translateY(-1px);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+#addTaskBtn {
+    background: linear-gradient(90deg, var(--primary), #6f5ef0);
+    color: #fff;
+    padding: 0.85rem 1rem;
+    font-weight: 600;
+}
+
+#addTaskBtn:hover {
+    background: var(--primary-hover);
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin-bottom: 1rem;
+}
+
+.filter-btn {
+    background: var(--chip-bg);
+    color: var(--text);
+    padding: 0.5rem 0.85rem;
+    font-size: 0.92rem;
+}
+
+.filter-btn.is-active {
+    background: linear-gradient(90deg, var(--primary), #7062f2);
+    color: #fff;
+}
+
+.list-section {
+    background: var(--section-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1rem;
+    margin-top: 1rem;
+}
+
+.active-section {
+    box-shadow: inset 0 0 0 1px rgba(91, 93, 230, 0.16);
+}
+
+.completed-section {
+    background: var(--section-completed-bg);
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+}
+
+.section-heading h2 {
+    margin: 0;
+    font-size: 1.1rem;
+}
+
+.count-badge {
+    min-width: 1.8rem;
+    text-align: center;
+    padding: 0.15rem 0.55rem;
+    background: var(--chip-bg);
+    color: var(--text);
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+.task-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.65rem;
+}
+
+.task-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.84);
+    padding: 0.75rem;
+    animation: taskEnter 250ms ease;
+    transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.dark .task-item {
+    background: rgba(33, 42, 67, 0.86);
+}
+
+.task-item.completed {
+    background: var(--success-bg);
+    border-color: #bfeecf;
+}
+
+.task-main {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: 0;
+    flex: 1;
+}
+
+.task-text {
+    margin: 0;
+    word-break: break-word;
+}
+
+.task-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    flex-wrap: wrap;
+}
+
+.created-at {
+    margin: 0;
+    font-size: 0.8rem;
+    color: var(--muted);
+}
+
+.created-at-chip {
+    font-size: 0.76rem;
+    background: var(--chip-bg);
+    padding: 0.15rem 0.45rem;
+    border-radius: 999px;
+}
+
+.task-item.completed .task-text {
+    color: var(--success-text);
+    text-decoration: line-through;
+}
+
+.task-actions {
+    display: flex;
+    gap: 0.45rem;
+}
+
+.icon-btn {
+    width: 2rem;
+    height: 2rem;
+    display: inline-grid;
+    place-items: center;
+    background: rgba(108, 122, 255, 0.2);
+    color: var(--text);
+    border-radius: 10px;
+    font-size: 0.95rem;
+}
+
+.icon-btn:hover {
+    background: rgba(108, 122, 255, 0.33);
+}
+
+.icon-btn.delete-btn {
+    background: rgba(255, 113, 123, 0.2);
+    color: #c92f38;
+}
+
+.icon-btn.delete-btn:hover {
+    background: rgba(255, 113, 123, 0.34);
+}
+
+.section-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 0.9rem;
+}
+
+.danger-outline,
+.danger-solid {
+    padding: 0.6rem 0.9rem;
+    font-weight: 600;
+}
+
+.danger-outline {
+    border: 1px solid rgba(255, 148, 148, 0.65);
+    background: rgba(255, 237, 237, 0.75);
+    color: #bb3a3a;
+}
+
+.danger-outline:hover {
+    background: rgba(255, 224, 224, 0.9);
+}
+
+.danger-solid {
+    background: var(--danger);
+    color: #fff;
+}
+
+.danger-solid:hover {
+    background: var(--danger-hover);
+}
+
+.empty-state {
+    margin: 0.2rem 0 0;
+    color: var(--muted);
+    font-size: 0.92rem;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
+
+.is-hidden {
+    display: none !important;
+}
+
+.is-adding {
+    animation: taskAdd 300ms ease;
+}
+
+.deleting {
+    animation: taskExit 220ms ease forwards;
+}
+
+@keyframes taskEnter {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes taskExit {
+    to {
+        opacity: 0;
+        transform: translateX(14px);
+    }
+}
+
+@keyframes taskAdd {
+    from {
+        opacity: 0;
+        transform: scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@media (max-width: 640px) {
+    .todo-card {
+        padding: 1rem;
+    }
+
+    .card-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .theme-btn {
+        width: 100%;
+    }
+
+    .add-task {
+        grid-template-columns: 1fr;
+    }
+
+    #addTaskBtn {
+        width: 100%;
+    }
+}

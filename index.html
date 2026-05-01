@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> To-Do List</title>
+    <link rel="stylesheet" href="css/bootstrap.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/all.css">
+</head>
+<body>
+    <main class="app-shell">
+        <section class="todo-card" aria-labelledby="app-title">
+            <header class="card-header">
+                <div>
+                    <h1 id="app-title">To-Do List</h1>
+                    <p>Track tasks with style and clear progress.</p>
+                </div>
+                <button id="themeToggleBtn" class="theme-btn" type="button" aria-label="Toggle dark mode">🌙 Dark</button>
+            </header>
+
+            <div class="add-task" role="group" aria-label="Add a new task">
+                <label for="taskInput" class="sr-only">Task input</label>
+                <input
+                    id="taskInput"
+                    type="text"
+                    placeholder="Write a task..."
+                    autocomplete="off"
+                    maxlength="150"
+                >
+                <button id="addTaskBtn" type="button">Add Task</button>
+            </div>
+
+            <div class="filters" role="group" aria-label="Task filter">
+                <button class="filter-btn is-active" data-filter="all" type="button">All</button>
+                <button class="filter-btn" data-filter="active" type="button">Active</button>
+                <button class="filter-btn" data-filter="completed" type="button">Completed</button>
+            </div>
+
+            <section id="activeSection" class="list-section active-section">
+                <div class="section-heading">
+                    <h2>Active Tasks</h2>
+                    <span id="activeCount" class="count-badge">0</span>
+                </div>
+                <ul id="activeList" class="task-list" aria-live="polite"></ul>
+                <p id="activeEmpty" class="empty-state">No active tasks yet.</p>
+            </section>
+
+            <section id="completedSection" class="list-section completed-section">
+                <div class="section-heading">
+                    <h2>Completed Tasks</h2>
+                    <span id="completedCount" class="count-badge">0</span>
+                </div>
+                <ul id="completedList" class="task-list" aria-live="polite"></ul>
+                <p id="completedEmpty" class="empty-state">No completed tasks yet.</p>
+
+                <div class="section-actions">
+                    <button id="clearCompletedBtn" class="danger-outline" type="button">Clear Completed</button>
+                    <button id="clearAllBtn" class="danger-solid" type="button">Clear All Tasks</button>
+                </div>
+            </section>
+        </section>
+    </main>
+
+    <script src="js/main.js"></script>
+    <script src="js/bootstrap.bundle.js"></script>
+    <script src="js/jquery.js"></script>
+    <script src="js/popper.js"></script>
+    <script src="js/bootstrap.js"></script>
+</body>
+</html>
